@@ -1,45 +1,75 @@
 const noButton = document.getElementById('tombolno');
 const yesButton = document.getElementById('tombolyes');
-const initialLeftPosition = noButton.offsetLeft;
-const initialButtonPositionTop = noButton.offsetTop;
-noButton.style.left = initialLeftPosition + 'px';
-noButton.style.top = initialButtonPositionTop + 'px';
+
 let isRunning = false;
+
+
+function resetNoButtonPosition() {
+    const rect = noButton.getBoundingClientRect();
+    noButton.style.left = rect.left + "px";
+    noButton.style.top = rect.top + "px";
+}
+resetNoButtonPosition();
+
+
 function moveButton() {
-    const windowWidth = window.innerWidth;
-    const windowHeight = window.innerHeight;
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+
     const buttonWidth = noButton.offsetWidth;
     const buttonHeight = noButton.offsetHeight;
-    const runWidth = 500;
-    const runHeight = 300;
-    const areaX = (windowWidth - runWidth) / 2;
-    const areaY = (windowHeight - runHeight) / 2;
-    const areaXnew = areaX + Math.random() * (runWidth - buttonWidth);
-    const areaYnew = areaY + Math.random() * (runHeight - buttonHeight);
-    noButton.style.left = areaXnew + 'px';
-    noButton.style.top = areaYnew + 'px';
+
+    const margin = 40; 
+
+    const maxX = screenWidth - buttonWidth - margin;
+    const maxY = screenHeight - buttonHeight - margin;
+    const minX = margin;
+    const minY = margin;
+
+    const newX = Math.random() * (maxX - minX) + minX;
+    const newY = Math.random() * (maxY - minY) + minY;
+
+    noButton.style.left = `${newX}px`;
+    noButton.style.top = `${newY}px`;
 }
-window.addEventListener('mousemove', (event) => {
-    if (!isRunning) {
-        const minimumSafeDistance = 80; 
-        const mouseX = event.clientX;
-        const mouseY = event.clientY;
-        const noButtonRect = noButton.getBoundingClientRect();
-        const boundaryLeft = noButtonRect.left - minimumSafeDistance;
-        const boundaryRight = noButtonRect.right + minimumSafeDistance;
-        const boundaryTop = noButtonRect.top - minimumSafeDistance;
-        const boundaryBottom = noButtonRect.bottom + minimumSafeDistance;
-        if (mouseX > boundaryLeft && mouseX < boundaryRight && 
-            mouseY > boundaryTop && mouseY < boundaryBottom) 
-        {
-            moveButton();
-            isRunning = true;
-            setTimeout(() => {
-                isRunning = false;
-            }, 300);
-        }
+
+
+function triggerMove(clientX, clientY) {
+    if (isRunning) return;
+
+    const safeDistance = 80;
+    const rect = noButton.getBoundingClientRect();
+
+    const left = rect.left - safeDistance;
+    const right = rect.right + safeDistance;
+    const top = rect.top - safeDistance;
+    const bottom = rect.bottom + safeDistance;
+
+    if (clientX > left && clientX < right &&
+        clientY > top && clientY < bottom) {
+        
+        moveButton();
+
+        isRunning = true;
+        setTimeout(() => isRunning = false, 250);
     }
+}
+
+
+window.addEventListener("mousemove", (e) => {
+    triggerMove(e.clientX, e.clientY);
 });
-yesButton.addEventListener('click', () => {
-    document.querySelector('.container').innerHTML = '<h1>Yeyyy!!!</h1><img src="https://media1.tenor.com/m/G2tnkBFGsZkAAAAC/peach-and-goma-goma-and-peach.gif" alt="Yeyyy">';
+
+
+window.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    triggerMove(touch.clientX, touch.clientY);
+});
+
+
+yesButton.addEventListener("click", () => {
+    document.querySelector('.container').innerHTML = `
+        <h1>Yeyyy!!!</h1>
+        <img src="https://media1.tenor.com/m/G2tnkBFGsZkAAAAC/peach-and-goma-goma-and-peach.gif">
+    `;
 });

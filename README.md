@@ -2,4 +2,5 @@
 
 ## Live Demo [klik disini](https://akbar-kurnia1.github.io/wilyubimaigelpren/)
 
-## ⚠️ Catatan: Disarankan menggunakan Laptop/PC (Desktop).
+## 📱 Sekarang Mendukung Mobile!  
+Game ini sudah 100% mobile-friendly, tombol tidak keluar layar, dan tombol “No” bisa bergerak di HP.  
